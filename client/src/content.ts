@@ -36,8 +36,8 @@ const en = {
   },
   intro: {
     kicker: "/ 01 — The point of view",
-    titleA: "Good design starts with",
-    titleB: "understanding the user.",
+    titleA: "Every design decision",
+    titleB: "has a reason.",
     body:
       "I’m a detail-oriented designer specialized in wireframing, prototyping, responsive design, and design systems. I collaborate with technical teams to create user-focused digital solutions — especially for products that help people move through the world with more confidence.",
     stats: [
@@ -187,8 +187,8 @@ const ar: Content = {
   },
   intro: {
     kicker: "/ ٠١ — كيف أشوف التصميم",
-    titleA: "التصميم الحلو",
-    titleB: "يبدأ من فهم المستخدم.",
+    titleA: "كل قرار في التصميم",
+    titleB: "له سبب.",
     body:
       "أنا وحدة أحب التفاصيل. شغلي في الـ Wireframes والبروتوتايب والتصميم المتجاوب والـ Design Systems، وأحب أشتغل جنب المطورين عشان نطلع بحلول تخدم المستخدم فعلاً. وأكثر شي يحمّسني المنتجات اللي تسهّل على الناس حياتهم وتخليهم يتحركون بثقة.",
     stats: [
