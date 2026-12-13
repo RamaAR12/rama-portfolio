@@ -188,10 +188,11 @@ body { overflow-x: hidden; }
 .game-score span { color: #77717f; }
 .game-score strong { color: var(--purple-soft); }
 .game-board { min-height: 410px; position: relative; overflow: hidden; border: 1px solid rgba(117,97,220,.35); background: radial-gradient(circle at 50% 50%, rgba(207,197,255,.45), rgba(248,247,251,.96) 67%), #f6f4f8; outline: none; }
+.game-board.is-live { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .game-board:focus-visible { box-shadow: 0 0 0 2px var(--purple); }
 .game-grid-lines { position: absolute; inset: 0; opacity: .55; background-image: linear-gradient(rgba(143,124,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(143,124,255,.08) 1px, transparent 1px); background-size: 52px 52px; mask-image: radial-gradient(circle at center, black, transparent 85%); }
 .game-instructions { position: absolute; top: 20px; left: 22px; color: #77717f; font: 500 9px/1.35 "DM Mono", monospace; text-transform: uppercase; letter-spacing: .06em; }
-.game-player { position: absolute; z-index: 3; width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--purple-soft); border-radius: 50%; transform: translate(-50%, -50%); color: #ffffff; background: var(--purple-soft); box-shadow: 0 0 24px rgba(117,97,220,.45); transition: left .16s ease-out, top .16s ease-out; }
+.game-player { position: absolute; z-index: 3; width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--purple-soft); border-radius: 50%; transform: translate(-50%, -50%); color: #ffffff; background: var(--purple-soft); box-shadow: 0 0 24px rgba(117,97,220,.45); will-change: left, top; }
 .game-player span { font: 600 9px/1 "DM Mono", monospace; letter-spacing: -.07em; }
 .game-target { position: absolute; z-index: 2; width: 12px; height: 12px; padding: 0; border: 1px solid rgba(193,184,255,.75); border-radius: 50%; transform: translate(-50%, -50%); background: transparent; box-shadow: 0 0 15px rgba(143,124,255,.7); transition: transform .2s var(--ease-out), opacity .2s ease, background .2s ease; }
 .game-target::before { content: ""; position: absolute; inset: -9px; border: 1px solid rgba(143,124,255,.18); border-radius: 50%; }

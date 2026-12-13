@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type PointerEvent } from "react";
 import {
   ArrowDownRight,
   ArrowUpRight,
@@ -77,14 +77,50 @@ export default function Home() {
     return () => { window.removeEventListener("scroll", onScroll); observer.disconnect(); };
   }, []);
 
-  const movePlayerBy = (dx: number, dy: number) => {
+  const playerRef = useRef(player);
+  const glideTargetRef = useRef<{ x: number; y: number } | null>(null);
+  const glideFrameRef = useRef(0);
+  const clampPoint = (x: number, y: number) => ({ x: Math.min(94, Math.max(6, x)), y: Math.min(90, Math.max(10, y)) });
+
+  const glideStep = () => {
+    const target = glideTargetRef.current;
+    const current = playerRef.current;
+    if (!target) { glideFrameRef.current = 0; return; }
+    const dx = target.x - current.x;
+    const dy = target.y - current.y;
+    const distance = Math.hypot(dx, dy);
+    const speed = Math.max(1.2, Math.min(3, distance * 0.12));
+    const arrived = distance <= speed;
+    const next = arrived ? target : { x: current.x + (dx / distance) * speed, y: current.y + (dy / distance) * speed };
+    playerRef.current = next;
+    setPlayer(next);
+    if (arrived) { glideTargetRef.current = null; glideFrameRef.current = 0; return; }
+    glideFrameRef.current = requestAnimationFrame(glideStep);
+  };
+
+  const glideTo = (x: number, y: number) => {
     if (!gameStarted || gameWon) return;
-    setPlayer((current) => ({ x: Math.min(94, Math.max(6, current.x + dx)), y: Math.min(90, Math.max(10, current.y + dy)) }));
+    glideTargetRef.current = clampPoint(x, y);
+    if (!glideFrameRef.current) glideFrameRef.current = requestAnimationFrame(glideStep);
+  };
+
+  const movePlayerBy = (dx: number, dy: number) => {
+    const base = glideTargetRef.current ?? playerRef.current;
+    glideTo(base.x + dx, base.y + dy);
+  };
+
+  useEffect(() => () => cancelAnimationFrame(glideFrameRef.current), []);
+
+  const handleBoardPointer = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.type === "pointermove" && (event.pointerType !== "mouse" || event.buttons !== 1)) return;
+    if ((event.target as HTMLElement).closest(".game-start")) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    glideTo(((event.clientX - rect.left) / rect.width) * 100, ((event.clientY - rect.top) / rect.height) * 100);
   };
 
   const handleGameKey = (event: KeyboardEvent<HTMLDivElement>) => {
     const key = event.key.toLowerCase();
-    const moves: Record<string, { x: number; y: number }> = { arrowleft: { x: -4, y: 0 }, a: { x: -4, y: 0 }, arrowright: { x: 4, y: 0 }, d: { x: 4, y: 0 }, arrowup: { x: 0, y: -4 }, w: { x: 0, y: -4 }, arrowdown: { x: 0, y: 4 }, s: { x: 0, y: 4 } };
+    const moves: Record<string, { x: number; y: number }> = { arrowleft: { x: -6, y: 0 }, a: { x: -6, y: 0 }, arrowright: { x: 6, y: 0 }, d: { x: 6, y: 0 }, arrowup: { x: 0, y: -6 }, w: { x: 0, y: -6 }, arrowdown: { x: 0, y: 6 }, s: { x: 0, y: 6 } };
     const move = moves[key];
     if (!move || !gameStarted || gameWon) return;
     event.preventDefault();
@@ -101,8 +137,8 @@ export default function Home() {
     }
   }, [player, collectedTargets, gameStarted, gameWon]);
 
-  const startGame = () => { gameBoardRef.current?.focus({ preventScroll: true }); setGameStarted(true); setGameWon(false); setPlayer({ x: 50, y: 84 }); setCollectedTargets([]); };
-  const collectTarget = (id: string) => { if (!gameStarted) startGame(); setCollectedTargets((current) => current.includes(id) ? current : [...current, id]); };
+  const startGame = () => { gameBoardRef.current?.focus({ preventScroll: true }); cancelAnimationFrame(glideFrameRef.current); glideFrameRef.current = 0; glideTargetRef.current = null; playerRef.current = { x: 50, y: 84 }; setGameStarted(true); setGameWon(false); setPlayer({ x: 50, y: 84 }); setCollectedTargets([]); };
+  const goToTarget = (target: { x: number; y: number }) => { if (!gameStarted || gameWon) startGame(); else glideTo(target.x, target.y); };
   const handleContactSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
@@ -210,12 +246,12 @@ export default function Home() {
 
       <section className="game-section container-wide scroll-reveal" aria-label={t.game.sectionLabel}>
         <div className="game-header"><div><div className="section-kicker">{t.game.kicker}</div><h2>{t.game.titleA}<span>{t.game.titleB}</span></h2></div><div className="game-score"><span>{collectedTargets.length} / {gameTargets.length} {t.game.collected}</span><strong>{gameWon ? t.game.won : t.game.name}</strong></div></div>
-        <div ref={gameBoardRef} onKeyDown={handleGameKey} className={`game-board ${gameStarted ? "is-live" : ""}`} tabIndex={0} aria-label={t.game.boardLabel}>
+        <div ref={gameBoardRef} onKeyDown={handleGameKey} onPointerDown={handleBoardPointer} onPointerMove={handleBoardPointer} className={`game-board ${gameStarted ? "is-live" : ""}`} tabIndex={0} aria-label={t.game.boardLabel}>
           <div className="game-grid-lines" aria-hidden="true" />
           <div className="game-instructions">{gameWon ? t.game.wonText : gameStarted ? t.game.live : t.game.idle}</div>
           <div className="game-player" style={{ left: `${player.x}%`, top: `${player.y}%` }}><span>RA</span></div>
-          {gameTargets.map((target) => <button key={target.id} className={`game-target ${collectedTargets.includes(target.id) ? "is-collected" : ""}`} style={{ left: `${target.x}%`, top: `${target.y}%` }} onClick={() => collectTarget(target.id)} aria-label={`${t.game.collect} ${t.game.targets[target.id]}`}><span>{t.game.targets[target.id]}</span></button>)}
-          {!gameStarted || gameWon ? <button className="game-start" onClick={startGame}>{gameWon ? t.game.again : t.game.start}<ArrowUpRight className="flip-rtl" size={17} /></button> : <div className="game-controls" aria-label={t.game.controls.label}><button type="button" onClick={() => movePlayerBy(0, -4)} aria-label={t.game.controls.up}>↑</button><div><button type="button" onClick={() => movePlayerBy(-4, 0)} aria-label={t.game.controls.left}>←</button><button type="button" onClick={() => movePlayerBy(0, 4)} aria-label={t.game.controls.down}>↓</button><button type="button" onClick={() => movePlayerBy(4, 0)} aria-label={t.game.controls.right}>→</button></div></div>}
+          {gameTargets.map((target) => <button key={target.id} className={`game-target ${collectedTargets.includes(target.id) ? "is-collected" : ""}`} style={{ left: `${target.x}%`, top: `${target.y}%` }} onClick={() => goToTarget(target)} aria-label={`${t.game.collect} ${t.game.targets[target.id]}`}><span>{t.game.targets[target.id]}</span></button>)}
+          {!gameStarted || gameWon ? <button className="game-start" onClick={startGame}>{gameWon ? t.game.again : t.game.start}<ArrowUpRight className="flip-rtl" size={17} /></button> : null}
         </div>
         <p className="game-helper">{t.game.helper}</p>
       </section>
