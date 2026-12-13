@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import {
   ArrowDownRight,
   ArrowUpRight,
@@ -45,6 +45,7 @@ export default function Home() {
   const [gameWon, setGameWon] = useState(false);
   const [player, setPlayer] = useState({ x: 50, y: 84 });
   const [collectedTargets, setCollectedTargets] = useState<string[]>([]);
+  const gameBoardRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -81,18 +82,14 @@ export default function Home() {
     setPlayer((current) => ({ x: Math.min(94, Math.max(6, current.x + dx)), y: Math.min(90, Math.max(10, current.y + dy)) }));
   };
 
-  useEffect(() => {
-    const movePlayer = (event: KeyboardEvent) => {
-      const key = event.key.toLowerCase();
-      const moves: Record<string, { x: number; y: number }> = { arrowleft: { x: -4, y: 0 }, a: { x: -4, y: 0 }, arrowright: { x: 4, y: 0 }, d: { x: 4, y: 0 }, arrowup: { x: 0, y: -4 }, w: { x: 0, y: -4 }, arrowdown: { x: 0, y: 4 }, s: { x: 0, y: 4 } };
-      const move = moves[key];
-      if (!move || !gameStarted || gameWon) return;
-      event.preventDefault();
-      movePlayerBy(move.x, move.y);
-    };
-    window.addEventListener("keydown", movePlayer);
-    return () => window.removeEventListener("keydown", movePlayer);
-  }, [gameStarted, gameWon]);
+  const handleGameKey = (event: KeyboardEvent<HTMLDivElement>) => {
+    const key = event.key.toLowerCase();
+    const moves: Record<string, { x: number; y: number }> = { arrowleft: { x: -4, y: 0 }, a: { x: -4, y: 0 }, arrowright: { x: 4, y: 0 }, d: { x: 4, y: 0 }, arrowup: { x: 0, y: -4 }, w: { x: 0, y: -4 }, arrowdown: { x: 0, y: 4 }, s: { x: 0, y: 4 } };
+    const move = moves[key];
+    if (!move || !gameStarted || gameWon) return;
+    event.preventDefault();
+    movePlayerBy(move.x, move.y);
+  };
 
   useEffect(() => {
     if (!gameStarted || gameWon) return;
@@ -104,7 +101,7 @@ export default function Home() {
     }
   }, [player, collectedTargets, gameStarted, gameWon]);
 
-  const startGame = () => { setGameStarted(true); setGameWon(false); setPlayer({ x: 50, y: 84 }); setCollectedTargets([]); };
+  const startGame = () => { gameBoardRef.current?.focus({ preventScroll: true }); setGameStarted(true); setGameWon(false); setPlayer({ x: 50, y: 84 }); setCollectedTargets([]); };
   const collectTarget = (id: string) => { if (!gameStarted) startGame(); setCollectedTargets((current) => current.includes(id) ? current : [...current, id]); };
   const handleContactSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -187,18 +184,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="game-section container-wide scroll-reveal" aria-label={t.game.sectionLabel}>
-        <div className="game-header"><div><div className="section-kicker">{t.game.kicker}</div><h2>{t.game.titleA}<span>{t.game.titleB}</span></h2></div><div className="game-score"><span>{collectedTargets.length} / {gameTargets.length} {t.game.collected}</span><strong>{gameWon ? t.game.won : t.game.name}</strong></div></div>
-        <div className={`game-board ${gameStarted ? "is-live" : ""}`} tabIndex={0} aria-label={t.game.boardLabel}>
-          <div className="game-grid-lines" aria-hidden="true" />
-          <div className="game-instructions">{gameWon ? t.game.wonText : gameStarted ? t.game.live : t.game.idle}</div>
-          <div className="game-player" style={{ left: `${player.x}%`, top: `${player.y}%` }}><span>RA</span></div>
-          {gameTargets.map((target) => <button key={target.id} className={`game-target ${collectedTargets.includes(target.id) ? "is-collected" : ""}`} style={{ left: `${target.x}%`, top: `${target.y}%` }} onClick={() => collectTarget(target.id)} aria-label={`${t.game.collect} ${t.game.targets[target.id]}`}><span>{t.game.targets[target.id]}</span></button>)}
-          {!gameStarted || gameWon ? <button className="game-start" onClick={startGame}>{gameWon ? t.game.again : t.game.start}<ArrowUpRight className="flip-rtl" size={17} /></button> : <div className="game-controls" aria-label={t.game.controls.label}><button type="button" onClick={() => movePlayerBy(0, -4)} aria-label={t.game.controls.up}>↑</button><div><button type="button" onClick={() => movePlayerBy(-4, 0)} aria-label={t.game.controls.left}>←</button><button type="button" onClick={() => movePlayerBy(0, 4)} aria-label={t.game.controls.down}>↓</button><button type="button" onClick={() => movePlayerBy(4, 0)} aria-label={t.game.controls.right}>→</button></div></div>}
-        </div>
-        <p className="game-helper">{t.game.helper}</p>
-      </section>
-
       <section className="experience-section container-wide scroll-reveal" id="experience">
         <div className="section-heading experience-heading"><div><div className="section-kicker">{t.experience.kicker}</div><h2>{t.experience.titleA}<br /><span>{t.experience.titleB}</span></h2></div><p className="section-note">{t.experience.note}</p></div>
         <div className="experience-list">{t.experience.items.map((item) => <div className="experience-row" key={item.company}><span className="experience-period">{item.period}</span><div><h3>{item.role}</h3><p className="experience-company">{item.company}</p><p className="experience-detail">{item.detail}</p></div></div>)}</div>
@@ -221,6 +206,18 @@ export default function Home() {
             );
           })}
         </div>
+      </section>
+
+      <section className="game-section container-wide scroll-reveal" aria-label={t.game.sectionLabel}>
+        <div className="game-header"><div><div className="section-kicker">{t.game.kicker}</div><h2>{t.game.titleA}<span>{t.game.titleB}</span></h2></div><div className="game-score"><span>{collectedTargets.length} / {gameTargets.length} {t.game.collected}</span><strong>{gameWon ? t.game.won : t.game.name}</strong></div></div>
+        <div ref={gameBoardRef} onKeyDown={handleGameKey} className={`game-board ${gameStarted ? "is-live" : ""}`} tabIndex={0} aria-label={t.game.boardLabel}>
+          <div className="game-grid-lines" aria-hidden="true" />
+          <div className="game-instructions">{gameWon ? t.game.wonText : gameStarted ? t.game.live : t.game.idle}</div>
+          <div className="game-player" style={{ left: `${player.x}%`, top: `${player.y}%` }}><span>RA</span></div>
+          {gameTargets.map((target) => <button key={target.id} className={`game-target ${collectedTargets.includes(target.id) ? "is-collected" : ""}`} style={{ left: `${target.x}%`, top: `${target.y}%` }} onClick={() => collectTarget(target.id)} aria-label={`${t.game.collect} ${t.game.targets[target.id]}`}><span>{t.game.targets[target.id]}</span></button>)}
+          {!gameStarted || gameWon ? <button className="game-start" onClick={startGame}>{gameWon ? t.game.again : t.game.start}<ArrowUpRight className="flip-rtl" size={17} /></button> : <div className="game-controls" aria-label={t.game.controls.label}><button type="button" onClick={() => movePlayerBy(0, -4)} aria-label={t.game.controls.up}>↑</button><div><button type="button" onClick={() => movePlayerBy(-4, 0)} aria-label={t.game.controls.left}>←</button><button type="button" onClick={() => movePlayerBy(0, 4)} aria-label={t.game.controls.down}>↓</button><button type="button" onClick={() => movePlayerBy(4, 0)} aria-label={t.game.controls.right}>→</button></div></div>}
+        </div>
+        <p className="game-helper">{t.game.helper}</p>
       </section>
 
       <footer className="site-footer container-wide scroll-reveal" id="contact">
