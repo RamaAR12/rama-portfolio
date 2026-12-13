@@ -46,6 +46,8 @@ export default function Home() {
   const [player, setPlayer] = useState({ x: 50, y: 84 });
   const [collectedTargets, setCollectedTargets] = useState<string[]>([]);
   const gameBoardRef = useRef<HTMLDivElement>(null);
+  const [headerScrolled, setHeaderScrolled] = useState(false);
+  const [headerHidden, setHeaderHidden] = useState(false);
   const lastCollected = collectedTargets[collectedTargets.length - 1] as (typeof gameTargets)[number]["id"] | undefined;
 
   useEffect(() => {
@@ -66,7 +68,14 @@ export default function Home() {
   }, [darkMode]);
 
   useEffect(() => {
+    let lastY = window.scrollY;
     const onScroll = () => {
+      const y = window.scrollY;
+      setHeaderScrolled(y > 24);
+      if (Math.abs(y - lastY) > 6) {
+        setHeaderHidden(window.innerWidth <= 800 && y > lastY && y > 160);
+        lastY = y;
+      }
       const scrollable = document.documentElement.scrollHeight - window.innerHeight;
       setShowBackToTop(window.scrollY > 560);
       setScrollProgress(scrollable > 0 ? Math.min(100, (window.scrollY / scrollable) * 100) : 0);
@@ -164,7 +173,7 @@ export default function Home() {
     <main className="site-shell">
       <div className="scroll-progress" aria-hidden="true"><span style={{ width: `${scrollProgress}%` }} /></div>
       <div className="grain" aria-hidden="true" />
-      <header className="site-header">
+      <header className={`site-header ${headerScrolled ? "is-scrolled" : ""} ${headerHidden && !menuOpen ? "is-hidden" : ""}`}>
         <a className="brand" href="#top" aria-label={t.meta.homeLabel}>
           <span className="brand-mark">RA</span>
           <span className="brand-word">{t.brand}</span>
