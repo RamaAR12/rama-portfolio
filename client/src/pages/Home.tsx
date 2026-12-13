@@ -170,8 +170,8 @@ export default function Home() {
           <span className="brand-word">{t.brand}</span>
         </a>
         <nav className={`desktop-nav ${menuOpen ? "mobile-nav-open" : ""}`} aria-label={t.nav.label}>
-          <a href="#work" onClick={() => setMenuOpen(false)}>{t.nav.work}</a>
           <a href="#approach" onClick={() => setMenuOpen(false)}>{t.nav.about}</a>
+          <a href="#work" onClick={() => setMenuOpen(false)}>{t.nav.work}</a>
           <a href="#contact" onClick={() => setMenuOpen(false)}>{t.nav.contact}</a>
         </nav>
         <div className="header-actions">
