@@ -15,11 +15,11 @@ import {
 import { content, projectMedia, type Lang } from "@/content";
 
 const gameTargets = [
-  { id: "clarity", x: 14, y: 24 },
-  { id: "empathy", x: 73, y: 18 },
-  { id: "systems", x: 48, y: 45 },
-  { id: "curiosity", x: 82, y: 73 },
-  { id: "craft", x: 24, y: 76 },
+  { id: "contrast", x: 14, y: 24 },
+  { id: "alignment", x: 73, y: 18 },
+  { id: "hierarchy", x: 48, y: 45 },
+  { id: "consistency", x: 82, y: 73 },
+  { id: "balance", x: 24, y: 76 },
 ] as const;
 
 function initialLang(): Lang {
@@ -46,6 +46,7 @@ export default function Home() {
   const [player, setPlayer] = useState({ x: 50, y: 84 });
   const [collectedTargets, setCollectedTargets] = useState<string[]>([]);
   const gameBoardRef = useRef<HTMLDivElement>(null);
+  const lastCollected = collectedTargets[collectedTargets.length - 1] as (typeof gameTargets)[number]["id"] | undefined;
 
   useEffect(() => {
     const root = document.documentElement;
@@ -248,7 +249,7 @@ export default function Home() {
         <div className="game-header"><div><div className="section-kicker">{t.game.kicker}</div><h2>{t.game.titleA}<span>{t.game.titleB}</span></h2></div><div className="game-score"><span>{collectedTargets.length} / {gameTargets.length} {t.game.collected}</span><strong>{gameWon ? t.game.won : t.game.name}</strong></div></div>
         <div ref={gameBoardRef} onKeyDown={handleGameKey} onPointerDown={handleBoardPointer} onPointerMove={handleBoardPointer} className={`game-board ${gameStarted ? "is-live" : ""}`} tabIndex={0} aria-label={t.game.boardLabel}>
           <div className="game-grid-lines" aria-hidden="true" />
-          <div className="game-instructions">{gameWon ? t.game.wonText : gameStarted ? t.game.live : t.game.idle}</div>
+          <div className="game-instructions">{gameWon ? t.game.wonText : gameStarted && lastCollected ? <><strong>{t.game.targets[lastCollected]}</strong> · {t.game.notes[lastCollected]}</> : gameStarted ? t.game.live : t.game.idle}</div>
           <div className="game-player" style={{ left: `${player.x}%`, top: `${player.y}%` }}><span>RA</span></div>
           {gameTargets.map((target) => <button key={target.id} className={`game-target ${collectedTargets.includes(target.id) ? "is-collected" : ""}`} style={{ left: `${target.x}%`, top: `${target.y}%` }} onClick={() => goToTarget(target)} aria-label={`${t.game.collect} ${t.game.targets[target.id]}`}><span>{t.game.targets[target.id]}</span></button>)}
           {!gameStarted || gameWon ? <button className="game-start" onClick={startGame}>{gameWon ? t.game.again : t.game.start}<ArrowUpRight className="flip-rtl" size={17} /></button> : null}

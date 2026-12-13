@@ -62,7 +62,14 @@ const en = {
     again: "Play again",
     collect: "Collect",
     controls: { label: "Touch controls", up: "Move up", down: "Move down", left: "Move left", right: "Move right" },
-    targets: { clarity: "clarity", empathy: "empathy", systems: "systems", curiosity: "curiosity", craft: "craft" },
+    targets: { contrast: "contrast", alignment: "alignment", hierarchy: "hierarchy", consistency: "consistency", balance: "balance" },
+    notes: {
+      contrast: "Elements stand apart clearly, like dark text on a light background.",
+      alignment: "Elements are arranged in an organized way.",
+      hierarchy: "The most important thing stands out first, then the rest.",
+      consistency: "The same style, colors, and fonts are used everywhere.",
+      balance: "Elements are distributed in a way that is comfortable to look at.",
+    },
     helper: "A small playful corner of the portfolio — no leaderboard, no pressure, just a little curiosity.",
   },
   experience: {
@@ -213,7 +220,14 @@ const ar: Content = {
     again: "مرة ثانية",
     collect: "اجمع",
     controls: { label: "أزرار التحكم", up: "فوق", down: "تحت", left: "يسار", right: "يمين" },
-    targets: { clarity: "الوضوح", empathy: "التعاطف", systems: "الأنظمة", curiosity: "الفضول", craft: "الإتقان" },
+    targets: { contrast: "التباين", alignment: "المحاذاة", hierarchy: "التسلسل", consistency: "الاتساق", balance: "التوازن" },
+    notes: {
+      contrast: "وضوح العناصر عن بعضها، مثل النص الغامق على خلفية فاتحة.",
+      alignment: "ترتيب العناصر بطريقة منظمة.",
+      hierarchy: "إبراز الأهم ثم الأقل أهمية.",
+      consistency: "استخدام نفس الأسلوب والألوان والخطوط في كل مكان.",
+      balance: "توزيع العناصر بشكل مريح للنظر.",
+    },
     helper: "زاوية صغيرة حطيتها للوناسة، لا فيها نتايج ولا ضغط، بس شوية فضول.",
   },
   experience: {
