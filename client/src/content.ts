@@ -37,12 +37,12 @@ const en = {
   intro: {
     kicker: "/ 01 — The point of view",
     titleA: "Good design makes",
-    titleB: "room for people.",
+    titleB: "life easier for people.",
     body:
       "I’m a detail-oriented designer specialized in wireframing, prototyping, responsive design, and design systems. I collaborate with technical teams to create user-focused digital solutions — especially for products that help people move through the world with more confidence.",
     stats: [
       { value: "04", label: ["Hands-on design", "experiences"] },
-      { value: "04", label: ["Government projects", "built to DGA standards"] },
+      { value: "09", label: ["Projects across Tuwaiq,", "Elm, and the Authority"] },
       { value: "03", label: ["Published", "case studies"] },
     ],
   },
@@ -76,20 +76,20 @@ const en = {
         role: "UI/UX Designer Trainee",
         company: "Elm Company",
         detail:
-          "Designing user experiences for confidential government digital platforms — from user flows and wireframes to high-fidelity prototypes and developer handoff, in close collaboration with product and engineering teams.",
+          "Worked on 4 government digital platform projects — some focused on user research, others on UI design — from user flows and wireframes to high-fidelity prototypes and developer handoff, in close collaboration with product and engineering teams.",
       },
       {
         period: "May — Jun 2026",
         role: "UI/UX Designer Intern",
         company: "Madinah Region Development Authority",
         detail:
-          "Audited and redesigned key pages of the Rouh Al-Madinah tourism portal to DGA standards, with RTL layouts, the national component library, and production-ready handoff assets.",
+          "Designed the screens for the Rouh Al-Madinah tourism portal to DGA standards, with RTL layouts, the national component library, and production-ready handoff assets.",
       },
       {
         period: "Feb — Apr 2026",
         role: "UI/UX Bootcamp Trainee",
         company: "Tuwaiq Academy · Riyadh",
-        detail: "Built structured design systems in Figma, conducted user research, and applied Design Thinking and Design Sprint methods.",
+        detail: "Worked on 4 projects covering user research and screen design — built structured design systems in Figma and applied Design Thinking and Design Sprint methods.",
       },
       {
         period: "Jun — Aug 2024",
@@ -188,12 +188,12 @@ const ar: Content = {
   intro: {
     kicker: "/ ٠١ — كيف أشوف التصميم",
     titleA: "التصميم الحلو",
-    titleB: "يسوي مكان للناس.",
+    titleB: "يسهّل حياة الناس.",
     body:
       "أنا وحدة أحب التفاصيل. شغلي في الـ Wireframes والبروتوتايب والتصميم المتجاوب والـ Design Systems، وأحب أشتغل جنب المطورين عشان نطلع بحلول تخدم المستخدم فعلاً. وأكثر شي يحمّسني المنتجات اللي تسهّل على الناس حياتهم وتخليهم يتحركون بثقة.",
     stats: [
       { value: "04", label: ["تجارب شغل", "في التصميم"] },
-      { value: "04", label: ["مشاريع حكومية اشتغلت عليها", "على معايير DGA"] },
+      { value: "09", label: ["مشاريع اشتغلت عليها", "في طويق وعلم والهيئة"] },
       { value: "03", label: ["دراسات حالة", "منشورة"] },
     ],
   },
@@ -227,20 +227,20 @@ const ar: Content = {
         role: "متدربة UI/UX",
         company: "شركة علم",
         detail:
-          "أصمم تجارب مستخدم لمنصات حكومية رقمية (سرية، فما أقدر أذكر أسماءها). أبدأ من رحلة المستخدم والـ Wireframes لين البروتوتايب النهائي والتسليم للمطورين، وأشتغل يد بيد مع فرق المنتج والتطوير.",
+          "اشتغلت على 4 مشاريع لمنصات حكومية رقمية، بعضها كان Research وبعضها UI. أبدأ من رحلة المستخدم والـ Wireframes لين البروتوتايب النهائي والتسليم للمطورين، وأشتغل يد بيد مع فرق المنتج والتطوير.",
       },
       {
         period: "مايو — يونيو ٢٠٢٦",
         role: "متدربة UI/UX",
         company: "هيئة تطوير منطقة المدينة المنورة",
         detail:
-          "سويت تدقيق لتجربة المستخدم في بوابة «روح المدينة» السياحية، وأعدت تصميم صفحاتها الرئيسية على معايير هيئة الحكومة الرقمية، بتصميم RTL ومكتبة المكونات الوطنية وملفات جاهزة للمطورين.",
+          "صممت شاشات بوابة «روح المدينة» السياحية على معايير هيئة الحكومة الرقمية، بتصميم RTL ومكتبة المكونات الوطنية وملفات جاهزة للمطورين.",
       },
       {
         period: "فبراير — أبريل ٢٠٢٦",
         role: "متدربة في معسكر UI/UX",
         company: "أكاديمية طويق · الرياض",
-        detail: "بنيت Design Systems كاملة على Figma، وسويت أبحاث مستخدمين، وطبقت التفكير التصميمي والـ Design Sprint على مشاكل حقيقية.",
+        detail: "اشتغلت على 4 مشاريع ما بين Research وتصميم شاشات، بنيت فيها Design Systems على Figma، وطبقت التفكير التصميمي والـ Design Sprint على مشاكل حقيقية.",
       },
       {
         period: "يونيو — أغسطس ٢٠٢٤",
