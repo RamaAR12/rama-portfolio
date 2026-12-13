@@ -274,7 +274,7 @@ body { overflow-x: hidden; }
 .form-success strong, .form-success small { display: block; }
 .form-success strong { margin-bottom: 3px; font-size: 12px; }
 .form-success small { color: #4c7d61; font-size: 11px; }
-.footer-bottom { display: grid; grid-template-columns: 1.3fr .8fr 1fr; align-items: end; gap: 35px; margin-top: 112px; padding-top: 21px; border-top: 1px solid var(--line); }
+.footer-bottom { display: grid; grid-template-columns: 1.3fr .8fr 1fr; align-items: start; gap: 35px; margin-top: 112px; padding-top: 21px; border-top: 1px solid var(--line); }
 .footer-contact-block, .footer-middle, .footer-meta { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .footer-mini-label { margin-bottom: 5px; color: #81798e; font: 500 8px/1 "DM Mono", monospace; text-transform: uppercase; letter-spacing: .08em; }
 .footer-email, .footer-phone { display: flex; align-items: center; gap: 9px; text-decoration: none; font-size: 12px; }
@@ -337,9 +337,9 @@ body { overflow-x: hidden; }
   .testimonial-content blockquote { font-size: 38px; }
   .testimonial-footer { align-items: flex-start; gap: 20px; flex-direction: column; }
   .site-footer { padding-top: 72px; }
-  .footer-bottom { grid-template-columns: 1fr auto; margin-top: 80px; gap: 30px 18px; }
-  .footer-meta { grid-column: span 2; justify-self: start; align-items: flex-start; }
-  .footer-meta .copyright { text-align: left; }
+  .footer-bottom { grid-template-columns: 1fr; margin-top: 80px; gap: 28px; }
+  .footer-meta { justify-self: start; align-items: flex-start; }
+  .footer-meta .copyright { text-align: start; }
   .contact-form-intro { align-items: flex-start; flex-direction: column; gap: 10px; margin-top: 62px; }
   .contact-form { grid-template-columns: 1fr; gap: 23px; padding: 21px 15px 18px; }
   .form-field-wide, .form-submit-row, .form-success { grid-column: span 1; }

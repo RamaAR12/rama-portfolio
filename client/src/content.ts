@@ -39,10 +39,10 @@ const en = {
     titleA: "Every design decision",
     titleB: "has a reason.",
     body:
-      "I’m a detail-oriented designer specialized in wireframing, prototyping, responsive design, and design systems. I collaborate with technical teams to create user-focused digital solutions — especially for products that help people move through the world with more confidence.",
+      "I pay close attention to the small details that shape a user’s experience. I specialize in wireframing, prototyping, responsive design, and design systems. I collaborate with technical teams to create user-focused digital solutions — especially for products that help people move through the world with more confidence.",
     stats: [
       { value: "04", label: ["Hands-on design", "experiences"] },
-      { value: "09", label: ["Projects across Tuwaiq,", "Elm, and the Authority"] },
+      { value: "09", label: ["Projects", "worked on"] },
       { value: "03", label: ["Published", "case studies"] },
     ],
   },
@@ -69,27 +69,27 @@ const en = {
     kicker: "/ 02 — Experience",
     titleA: "Where I’ve been",
     titleB: "putting it to work.",
-    note: "From national digital platforms to public-sector tourism and rapid product sprints, I design with context and care.",
+    note: "From national digital platforms to public-sector tourism and intensive design bootcamps, I start every project by understanding its context.",
     items: [
       {
         period: "Aug 2026 — Present",
         role: "UI/UX Designer Trainee",
         company: "Elm Company",
         detail:
-          "Worked on 4 government digital platform projects — some focused on user research, others on UI design — from user flows and wireframes to high-fidelity prototypes and developer handoff, in close collaboration with product and engineering teams.",
+          "Contributed to 4 government digital platform projects across user research and UI design, from user flows and wireframes to high-fidelity prototypes and developer handoff, in collaboration with product and engineering teams.",
       },
       {
         period: "May — Jun 2026",
         role: "UI/UX Designer Intern",
         company: "Madinah Region Development Authority",
         detail:
-          "Designed the screens for the Rouh Al-Madinah tourism portal to DGA standards, with RTL layouts, the national component library, and production-ready handoff assets.",
+          "Designed the interface screens of the Rouh Al-Madinah tourism portal in line with DGA standards, using RTL layouts and the national component library, and delivered developer-ready handoff files.",
       },
       {
         period: "Feb — Apr 2026",
         role: "UI/UX Bootcamp Trainee",
         company: "Tuwaiq Academy · Riyadh",
-        detail: "Worked on 4 projects covering user research and screen design — built structured design systems in Figma and applied Design Thinking and Design Sprint methods.",
+        detail: "Completed 4 projects in user research and screen design over a 3-month bootcamp, building design systems in Figma and applying Design Thinking and Design Sprint methods.",
       },
       {
         period: "Jun — Aug 2024",
@@ -149,7 +149,7 @@ const en = {
     getInTouch: "Get in touch",
     location: "Madinah, Saudi Arabia",
     findMe: "Find me online",
-    copyright: ["© 2026 Rama Alraddadi", "Portfolio released in 2026 · Designed with care."],
+    copyright: ["© 2026 Rama Alraddadi"],
     top: "Top",
     topAria: "Back to top",
   },
@@ -190,10 +190,10 @@ const ar: Content = {
     titleA: "كل قرار في التصميم",
     titleB: "له سبب.",
     body:
-      "أنا وحدة أحب التفاصيل. شغلي في الـ Wireframes والبروتوتايب والتصميم المتجاوب والـ Design Systems، وأحب أشتغل جنب المطورين عشان نطلع بحلول تخدم المستخدم فعلاً. وأكثر شي يحمّسني المنتجات اللي تسهّل على الناس حياتهم وتخليهم يتحركون بثقة.",
+      "أهتم بالتفاصيل الصغيرة اللي تفرق في تجربة المستخدم. شغلي في الـ Wireframes والبروتوتايب والتصميم المتجاوب والـ Design Systems، وأحب أشتغل جنب المطورين عشان نطلع بحلول تخدم المستخدم فعلاً. وأكثر شي يحمّسني المنتجات اللي تسهّل على الناس حياتهم وتخليهم يتحركون بثقة.",
     stats: [
       { value: "04", label: ["تجارب شغل", "في التصميم"] },
-      { value: "09", label: ["مشاريع اشتغلت عليها", "في طويق وعلم والهيئة"] },
+      { value: "09", label: ["مشاريع", "اشتغلت عليها"] },
       { value: "03", label: ["دراسات حالة", "منشورة"] },
     ],
   },
@@ -218,35 +218,35 @@ const ar: Content = {
   },
   experience: {
     kicker: "/ ٠٢ — خبراتي",
-    titleA: "وين",
-    titleB: "اشتغلت.",
-    note: "من منصات حكومية وطنية، لسياحة المدينة، لمعسكرات تصميم سريعة. في كل مكان أحاول أفهم السياق قبل ما أبدأ.",
+    titleA: "مسيرتي",
+    titleB: "العملية.",
+    note: "من المنصات الحكومية الوطنية، إلى السياحة في المدينة المنورة، إلى معسكرات التصميم المكثفة، أبدأ كل مشروع بفهم سياقه.",
     items: [
       {
         period: "أغسطس ٢٠٢٦ — الحين",
         role: "متدربة UI/UX",
         company: "شركة علم",
         detail:
-          "اشتغلت على 4 مشاريع لمنصات حكومية رقمية، بعضها كان Research وبعضها UI. أبدأ من رحلة المستخدم والـ Wireframes لين البروتوتايب النهائي والتسليم للمطورين، وأشتغل يد بيد مع فرق المنتج والتطوير.",
+          "المشاركة في 4 مشاريع لمنصات حكومية رقمية شملت أبحاث المستخدمين وتصميم الواجهات، بدءاً من رحلة المستخدم والـ Wireframes وصولاً إلى النماذج التفاعلية عالية الدقة والتسليم للمطورين، بالتعاون مع فرق المنتج والتطوير.",
       },
       {
         period: "مايو — يونيو ٢٠٢٦",
         role: "متدربة UI/UX",
         company: "هيئة تطوير منطقة المدينة المنورة",
         detail:
-          "صممت شاشات بوابة «روح المدينة» السياحية على معايير هيئة الحكومة الرقمية، بتصميم RTL ومكتبة المكونات الوطنية وملفات جاهزة للمطورين.",
+          "تصميم واجهات بوابة «روح المدينة» السياحية وفق معايير هيئة الحكومة الرقمية، باستخدام تخطيطات RTL ومكتبة المكونات الوطنية، وتسليم ملفات جاهزة للتطوير.",
       },
       {
         period: "فبراير — أبريل ٢٠٢٦",
         role: "متدربة في معسكر UI/UX",
         company: "أكاديمية طويق · الرياض",
-        detail: "اشتغلت على 4 مشاريع ما بين Research وتصميم شاشات، بنيت فيها Design Systems على Figma، وطبقت التفكير التصميمي والـ Design Sprint على مشاكل حقيقية.",
+        detail: "إنجاز 4 مشاريع في أبحاث المستخدمين وتصميم الشاشات خلال معسكر مدته 3 أشهر، شملت بناء Design Systems على Figma وتطبيق منهجيتي التفكير التصميمي والـ Design Sprint.",
       },
       {
         period: "يونيو — أغسطس ٢٠٢٤",
         role: "متدربة تدريب تعاوني",
         company: "وادي طيبة · المدينة المنورة",
-        detail: "صممت بروتوتايبات تفاعلية وطبقت مبادئ تجربة المستخدم، وخلّصت تدريب أكاديمية Apple للمطورين، وشاركت في تنظيم تحدي الوقف.",
+        detail: "تصميم نماذج أولية تفاعلية وتطبيق مبادئ تجربة المستخدم، وإتمام تدريب أكاديمية Apple للمطورين، والمشاركة في تنظيم تحدي الوقف.",
       },
     ],
     skillsLabel: "أدواتي ومهاراتي",
@@ -299,7 +299,7 @@ const ar: Content = {
     getInTouch: "كلمني",
     location: "المدينة المنورة، السعودية",
     findMe: "تلقاني هنا",
-    copyright: ["© ٢٠٢٦ راما الردادي", "سويته بحب · ٢٠٢٦"],
+    copyright: ["© ٢٠٢٦ راما الردادي"],
     top: "فوق",
     topAria: "ارجع لفوق",
   },
