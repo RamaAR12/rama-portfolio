@@ -23,8 +23,8 @@ const en = {
     titleEm: "clarity",
     titleAfter: "for the digital world",
     description:
-      "I’m Rama — a UI/UX designer and Computer Information Systems graduate turning complex ideas into thoughtful, useful, and quietly memorable experiences.",
-    explore: "Explore selected work",
+      "I’m Rama — a UI/UX designer and Computer Information Systems graduate turning complex ideas into clear, easy-to-use experiences.",
+    explore: "Browse my projects",
     resume: "View resume",
     orbitLabel: "Rama's design principles",
     principles: [
@@ -39,7 +39,7 @@ const en = {
     titleA: "Every design decision",
     titleB: "has a reason.",
     body:
-      "I pay close attention to the small details that shape a user’s experience. I specialize in wireframing, prototyping, responsive design, and design systems. I collaborate with technical teams to create user-focused digital solutions — especially for products that help people move through the world with more confidence.",
+      "I pay close attention to the small details that shape a user’s experience. I specialize in wireframing, prototyping, responsive design, and design systems. I collaborate with technical teams to create user-focused digital solutions — especially products that make everyday tasks simpler.",
     stats: [
       { value: "04", label: ["Hands-on design", "experiences"] },
       { value: "09", label: ["Projects", "worked on"] },
@@ -89,7 +89,7 @@ const en = {
         period: "Feb — Apr 2026",
         role: "UI/UX Bootcamp Trainee",
         company: "Tuwaiq Academy · Riyadh",
-        detail: "Completed 4 projects in user research and screen design over a 3-month bootcamp, building design systems in Figma and applying Design Thinking and Design Sprint methods.",
+        detail: "Completed 4 projects in user research and screen design over a 3-month bootcamp. Designed interfaces and built structured design systems in Figma (components, typography, styles), created wireframes and conducted user research to shape user flows, and applied Design Thinking and Design Sprint methods to ideate and validate real-world projects.",
       },
       {
         period: "Jun — Aug 2024",
@@ -174,8 +174,8 @@ const ar: Content = {
     titleEm: "الوضوح",
     titleAfter: "هو شغلي",
     description:
-      "أنا راما، مصممة UI/UX وخريجة نظم معلومات. أحب آخذ الأفكار المعقدة وأحوّلها لتجارب سهلة وواضحة، تنستخدم بدون تفكير وتعلق في البال.",
-    explore: "شوف شغلي",
+      "أنا راما، مصممة UI/UX وخريجة نظم معلومات. أحب آخذ الأفكار المعقدة وأحوّلها لتجارب سهلة وواضحة، يستخدمها الناس بدون ما يحتارون.",
+    explore: "تصفّح مشاريعي",
     resume: "سيرتي الذاتية",
     orbitLabel: "مبادئي في التصميم",
     principles: [
@@ -190,7 +190,7 @@ const ar: Content = {
     titleA: "كل قرار في التصميم",
     titleB: "له سبب.",
     body:
-      "أهتم بالتفاصيل الصغيرة اللي تفرق في تجربة المستخدم. شغلي في الـ Wireframes والبروتوتايب والتصميم المتجاوب والـ Design Systems، وأحب أشتغل جنب المطورين عشان نطلع بحلول تخدم المستخدم فعلاً. وأكثر شي يحمّسني المنتجات اللي تسهّل على الناس حياتهم وتخليهم يتحركون بثقة.",
+      "أهتم بالتفاصيل الصغيرة اللي تفرق في تجربة المستخدم. شغلي في الـ Wireframes والبروتوتايب والتصميم المتجاوب والـ Design Systems، وأحب أشتغل جنب المطورين عشان نطلع بحلول تخدم المستخدم فعلاً. وأكثر شي يحمّسني المنتجات اللي تسهّل على الناس مهامهم اليومية.",
     stats: [
       { value: "04", label: ["تجارب شغل", "في التصميم"] },
       { value: "09", label: ["مشاريع", "اشتغلت عليها"] },
@@ -240,7 +240,7 @@ const ar: Content = {
         period: "فبراير — أبريل ٢٠٢٦",
         role: "متدربة في معسكر UI/UX",
         company: "أكاديمية طويق · الرياض",
-        detail: "إنجاز 4 مشاريع في أبحاث المستخدمين وتصميم الشاشات خلال معسكر مدته 3 أشهر، شملت بناء Design Systems على Figma وتطبيق منهجيتي التفكير التصميمي والـ Design Sprint.",
+        detail: "إنجاز 4 مشاريع في أبحاث المستخدمين وتصميم الشاشات خلال معسكر مدته 3 أشهر. تصميم الواجهات وبناء Design Systems منظمة على Figma (المكونات، الخطوط، الأنماط)، وإعداد الـ Wireframes وإجراء أبحاث المستخدمين لبناء رحلات الاستخدام وتلبية احتياجاتهم، وتطبيق منهجيتي التفكير التصميمي والـ Design Sprint لتوليد الأفكار والتحقق منها في مشاريع واقعية.",
       },
       {
         period: "يونيو — أغسطس ٢٠٢٤",
