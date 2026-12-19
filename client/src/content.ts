@@ -43,7 +43,7 @@ const en = {
     stats: [
       { value: "04", label: ["Hands-on design", "experiences"] },
       { value: "09", label: ["Projects", "worked on"] },
-      { value: "03", label: ["Published", "case studies"] },
+      { value: "03", label: ["Projects shown", "in detail"] },
     ],
   },
   game: {
@@ -201,7 +201,7 @@ const ar: Content = {
     stats: [
       { value: "04", label: ["تجارب شغل", "في التصميم"] },
       { value: "09", label: ["مشاريع", "اشتغلت عليها"] },
-      { value: "03", label: ["دراسات حالة", "منشورة"] },
+      { value: "03", label: ["مشاريع معروضة", "بالتفصيل"] },
     ],
   },
   game: {
