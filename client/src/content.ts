@@ -83,7 +83,7 @@ const en = {
         role: "UI/UX Designer Trainee",
         company: "Elm Company",
         detail:
-          "Contributed to 5 government digital platform projects: 3 in user research and 3 in UI design, including a landing page that covered both. Research work spanned user journeys, heuristic evaluation, competitive analysis, and personas, plus 2 usability tests with 13 participants (8 and 5).",
+          "Contributed to 5 government digital platform projects across user research and UI design. Research work spanned user journeys, heuristic evaluation, competitive analysis, and personas, plus 2 usability tests with 13 participants.",
       },
       {
         period: "May — Jun 2026",
@@ -241,7 +241,7 @@ const ar: Content = {
         role: "متدربة UI/UX",
         company: "شركة علم",
         detail:
-          "المشاركة في 5 مشاريع لمنصات حكومية رقمية: 3 في أبحاث المستخدمين و3 في تصميم الواجهات، منها صفحة هبوط (Landing Page) جمعت بين الاثنين. شملت الأبحاث رحلة المستخدم، والتقييم الاستدلالي (Heuristic Evaluation)، وتحليل المنافسين، وبناء الشخصيات (Personas)، وإجراء اختبارَي قابلية استخدام مع 13 مشاركاً (8 و5).",
+          "المشاركة في 5 مشاريع لمنصات حكومية رقمية ما بين أبحاث المستخدمين وتصميم الواجهات. شملت الأبحاث رحلة المستخدم، والتقييم الاستدلالي (Heuristic Evaluation)، وتحليل المنافسين، وبناء الشخصيات (Personas)، وإجراء اختبارَي قابلية استخدام مع 13 مشاركاً.",
       },
       {
         period: "مايو — يونيو ٢٠٢٦",
