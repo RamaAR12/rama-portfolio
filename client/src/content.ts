@@ -13,7 +13,7 @@ const en = {
   },
   brand: "Rama Alraddadi",
   nav: { work: "Work", about: "About", contact: "Contact", label: "Primary navigation" },
-  availability: "Open to full-time UI/UX roles",
+  availability: "Looking for a full-time UI/UX role",
   langToggle: { label: "عربي", aria: "Switch to Arabic" },
   theme: { toDark: "Switch to dark mode", toLight: "Switch to light mode", dark: "Dark mode", light: "Light mode" },
   menu: { open: "Open menu", close: "Close menu" },
@@ -30,7 +30,7 @@ const en = {
     principles: [
       { title: "User first", note: "Understand before designing" },
       { title: "Make it clear", note: "Less noise · more signal" },
-      { title: "Design with care", note: "Accessible by default" },
+      { title: "Easy for everyone", note: "Designed for all users" },
     ],
     scroll: "Scroll to explore",
   },
@@ -42,8 +42,8 @@ const en = {
       "I pay close attention to the small details that shape a user’s experience. I specialize in wireframing, prototyping, responsive design, and design systems. I collaborate with technical teams to create user-focused digital solutions — especially products that make everyday tasks simpler.",
     stats: [
       { value: "04", label: ["Hands-on design", "experiences"] },
-      { value: "09", label: ["Projects", "worked on"] },
-      { value: "03", label: ["Published", "case studies"] },
+      { value: "10", label: ["Projects", "worked on"] },
+      { value: "03", label: ["Projects shown", "in detail"] },
     ],
   },
   game: {
@@ -83,14 +83,14 @@ const en = {
         role: "UI/UX Designer Trainee",
         company: "Elm Company",
         detail:
-          "Contributed to 4 government digital platform projects across user research and UI design, from user flows and wireframes to high-fidelity prototypes and developer handoff, in collaboration with product and engineering teams.",
+          "Contributed to 5 government digital platform projects across user research and UI design. Research work spanned user journeys, heuristic evaluation, competitive analysis, and personas, plus 2 usability tests with 13 participants.",
       },
       {
         period: "May — Jun 2026",
         role: "UI/UX Designer Intern",
         company: "Madinah Region Development Authority",
         detail:
-          "Designed the interface screens of the Rouh Al-Madinah tourism portal in line with DGA standards, using RTL layouts and the national component library, and delivered developer-ready handoff files.",
+          "Designed 50+ screens for the Rouh Al-Madinah tourism portal in line with DGA standards, using RTL layouts and the national component library, and delivered developer-ready handoff files.",
       },
       {
         period: "Feb — Apr 2026",
@@ -103,7 +103,7 @@ const en = {
         role: "Co-op Trainee",
         company: "Taibah Valley · Madinah",
         detail:
-          "Designed interactive prototypes, applied UX principles, completed Apple Developer Academy training, and helped organize the Waqf Challenge.",
+          "Designed interactive UI prototypes in Figma and applied UX principles to improve usability, completed the intensive Apple Developer Academy program for trainers, and helped organize the Waqf Challenge hackathon.",
       },
     ],
     skillsLabel: "Core practice",
@@ -171,7 +171,7 @@ const ar: Content = {
   },
   brand: "راما الردادي",
   nav: { work: "شغلي", about: "عنّي", contact: "كلمني", label: "القائمة الرئيسية" },
-  availability: "أدوّر على وظيفة UI/UX بدوام كامل",
+  availability: "أبحث عن وظيفة UI/UX بدوام كامل",
   langToggle: { label: "EN", aria: "Switch to English" },
   theme: { toDark: "الوضع الداكن", toLight: "الوضع الفاتح", dark: "الوضع الداكن", light: "الوضع الفاتح" },
   menu: { open: "افتح القائمة", close: "سكّر القائمة" },
@@ -188,7 +188,7 @@ const ar: Content = {
     principles: [
       { title: "المستخدم أول", note: "أفهمه قبل ما أصمم" },
       { title: "خلّيها واضحة", note: "زحمة أقل · فكرة أوضح" },
-      { title: "أصمم بحب", note: "يقدر يستخدمه الكل" },
+      { title: "سهل للكل", note: "تصميم يناسب كل المستخدمين" },
     ],
     scroll: "انزل تحت",
   },
@@ -200,8 +200,8 @@ const ar: Content = {
       "أهتم بالتفاصيل الصغيرة اللي تفرق في تجربة المستخدم. شغلي في الـ Wireframes والبروتوتايب والتصميم المتجاوب والـ Design Systems، وأحب أشتغل جنب المطورين عشان نطلع بحلول تخدم المستخدم فعلاً. وأكثر شي يحمّسني المنتجات اللي تسهّل على الناس مهامهم اليومية.",
     stats: [
       { value: "04", label: ["تجارب شغل", "في التصميم"] },
-      { value: "09", label: ["مشاريع", "اشتغلت عليها"] },
-      { value: "03", label: ["دراسات حالة", "منشورة"] },
+      { value: "10", label: ["مشاريع", "اشتغلت عليها"] },
+      { value: "03", label: ["مشاريع معروضة", "بالتفصيل"] },
     ],
   },
   game: {
@@ -241,14 +241,14 @@ const ar: Content = {
         role: "متدربة UI/UX",
         company: "شركة علم",
         detail:
-          "المشاركة في 4 مشاريع لمنصات حكومية رقمية شملت أبحاث المستخدمين وتصميم الواجهات، بدءاً من رحلة المستخدم والـ Wireframes وصولاً إلى النماذج التفاعلية عالية الدقة والتسليم للمطورين، بالتعاون مع فرق المنتج والتطوير.",
+          "المشاركة في 5 مشاريع لمنصات حكومية رقمية ما بين أبحاث المستخدمين وتصميم الواجهات. شملت الأبحاث رحلة المستخدم، والتقييم الاستدلالي (Heuristic Evaluation)، وتحليل المنافسين، وبناء الشخصيات (Personas)، وإجراء اختبارَي قابلية استخدام مع 13 مشاركاً.",
       },
       {
         period: "مايو — يونيو ٢٠٢٦",
         role: "متدربة UI/UX",
         company: "هيئة تطوير منطقة المدينة المنورة",
         detail:
-          "تصميم واجهات بوابة «روح المدينة» السياحية وفق معايير هيئة الحكومة الرقمية، باستخدام تخطيطات RTL ومكتبة المكونات الوطنية، وتسليم ملفات جاهزة للتطوير.",
+          "تصميم أكثر من 50 شاشة لبوابة «روح المدينة» السياحية وفق معايير هيئة الحكومة الرقمية، باستخدام تخطيطات RTL ومكتبة المكونات الوطنية، وتسليم ملفات جاهزة للتطوير.",
       },
       {
         period: "فبراير — أبريل ٢٠٢٦",
@@ -260,7 +260,8 @@ const ar: Content = {
         period: "يونيو — أغسطس ٢٠٢٤",
         role: "متدربة تدريب تعاوني",
         company: "وادي طيبة · المدينة المنورة",
-        detail: "تصميم نماذج أولية تفاعلية وتطبيق مبادئ تجربة المستخدم، وإتمام تدريب أكاديمية Apple للمطورين، والمشاركة في تنظيم تحدي الوقف.",
+        detail:
+          "تصميم نماذج أولية تفاعلية على Figma وتطبيق مبادئ تجربة المستخدم لتحسين قابلية الاستخدام، وإتمام برنامج أكاديمية Apple للمطورين المكثف للمدربين، والمشاركة في تنظيم هاكاثون تحدي الوقف.",
       },
     ],
     skillsLabel: "أدواتي ومهاراتي",
