@@ -24,7 +24,6 @@ const en = {
     titleAfter: "for the digital world",
     description:
       "I’m Rama — a UI/UX designer and Computer Information Systems graduate turning complex ideas into clear, easy-to-use experiences.",
-    explore: "Browse my projects",
     resume: "View resume",
     orbitLabel: "Rama's design principles",
     principles: [
@@ -182,7 +181,6 @@ const ar: Content = {
     titleAfter: "هو شغلي",
     description:
       "أنا راما، مصممة UI/UX وخريجة نظم معلومات. أحب آخذ الأفكار المعقدة وأحوّلها لتجارب سهلة وواضحة، يستخدمها الناس بدون ما يحتارون.",
-    explore: "تصفّح مشاريعي",
     resume: "سيرتي الذاتية",
     orbitLabel: "مبادئي في التصميم",
     principles: [

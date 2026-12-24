@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type PointerEvent } from "react";
 import {
-  ArrowDownRight,
   ArrowUpRight,
   ExternalLink,
   Linkedin,
@@ -26,10 +25,6 @@ function initialLang(): Lang {
   const fromUrl = new URLSearchParams(window.location.search).get("lang");
   if (fromUrl === "ar" || fromUrl === "en") return fromUrl;
   return localStorage.getItem("rama-lang") === "ar" ? "ar" : "en";
-}
-
-function scrollToId(id: string) {
-  document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 }
 
 export default function Home() {
@@ -199,8 +194,7 @@ export default function Home() {
           <h1 className="hero-title reveal reveal-delay-1">{t.hero.titleBefore}<em>{t.hero.titleEm}</em><br />{t.hero.titleAfter}<span className="hero-period">.</span></h1>
           <p className="hero-description reveal reveal-delay-2">{t.hero.description}</p>
           <div className="hero-actions reveal reveal-delay-3">
-            <button className="button button-primary" onClick={() => scrollToId("work")}>{t.hero.explore} <ArrowDownRight className="flip-rtl" size={17} /></button>
-            <a className="text-link" href="/assets/Rama-Alraddadi-CV.pdf" target="_blank" rel="noreferrer">{t.hero.resume} <ExternalLink className="flip-rtl" size={14} /></a>
+            <a className="button button-primary" href="/assets/Rama-Alraddadi-CV.pdf" target="_blank" rel="noreferrer">{t.hero.resume} <ExternalLink className="flip-rtl" size={17} /></a>
           </div>
         </div>
         <div className="hero-orbit" aria-label={t.hero.orbitLabel}>
